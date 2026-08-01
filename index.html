@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profound — Operating Model Dashboard · Strategic Finance Take-Home</title>
+<meta name="description" content="Interactive dashboard for the Profound strategic finance take-home operating model (FY2026–FY2027). Prepared by Ankit Sarkar.">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <div>
+      <h1>Profound &mdash; Operating Model Dashboard</h1>
+      <div class="sub">Strategic Finance take-home &middot; FY2026&ndash;FY2027 forecast &middot; all figures $000s &middot; prepared by Ankit Sarkar</div>
+    </div>
+    <div class="header-right">
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+    </div>
+  </header>
+
+  <!-- Headline finding -->
+  <div class="alert" role="alert">
+    <div class="icon" aria-hidden="true">!</div>
+    <div class="msg">
+      <div class="kicker">Key finding &middot; cash floor breached in FY27</div>
+      <h2>Without new funding, cash ends FY27 below the $25,000K minimum</h2>
+      <p>The base case holds a comfortable surplus all through 2026 &mdash; $50,261K above the floor at Dec&nbsp;2026 &mdash; but the FY27 operating loss carries the ending balance to $20,682K, through the minimum cash requirement. A raise is needed before end of FY27.</p>
+    </div>
+    <div class="hero-num">
+      <div class="v">&minus;$4,318K</div>
+      <div class="l">FY27 ending cash vs. $25,000K floor</div>
+    </div>
+  </div>
+
+  <!-- Section: Cash & Runway -->
+  <section id="cash">
+    <div class="sec-head">
+      <h2>Cash &amp; Runway</h2>
+      <span class="note">Net burn approximated by operating loss; capex &amp; working capital assumed immaterial. Series C excluded from base case.</span>
+    </div>
+    <div class="grid" style="grid-template-columns: 2.2fr 1fr;" id="cashGrid">
+      <div class="card chart-card">
+        <div class="card-head">
+          <div>
+            <h3>Cash balance vs. minimum cash floor</h3>
+            <div class="sub">Monthly through 2026; FY27 modeled annually (dashed segment). $000s.</div>
+          </div>
+          <div class="card-tools"><button class="tool-btn" data-table="cashChart">Table</button></div>
+        </div>
+        <div class="chart-box tall"><canvas id="cashChart" role="img" aria-label="Line chart of cash balance from January 2026 to December 2027 against the 25,000K minimum cash floor. Cash declines from 110,000K to 75,261K during 2026, then breaches the floor, ending fiscal 2027 at 20,682K."></canvas></div>
+        <div class="tbl-wrap" id="tbl-cashChart"></div>
+      </div>
+      <div class="grid" style="grid-template-columns: 1fr; align-content: start;">
+        <div class="tile">
+          <div class="label">Cash, end of FY26</div>
+          <div class="value" id="tileCashFY26"></div>
+          <div class="delta">surplus over floor: <span id="tileSurplusFY26"></span></div>
+        </div>
+        <div class="tile">
+          <div class="label">Cash, end of FY27</div>
+          <div class="value crit" id="tileCashFY27"></div>
+          <div class="delta"><span class="down-bad" id="tileShortfallFY27"></span> below the $25,000K floor</div>
+        </div>
+        <div class="tile">
+          <div class="label">Months of runway to floor, from Dec '26</div>
+          <div class="value" id="tileRunwayFloor"></div>
+          <div class="foot">Forward-basis (next month's burn). Runway to zero cash: <span id="tileRunwayZero"></span> months on the same basis.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section: Growth -->
+  <section id="growth">
+    <div class="sec-head">
+      <h2>Growth</h2>
+      <span class="note">Revenue built bottom-up from an MRR bridge (new bookings, churn, expansion); FY27 modeled annually.</span>
+    </div>
+    <div class="grid cols-3" style="margin-bottom:16px;">
+      <div class="tile">
+        <div class="label">FY26 revenue</div>
+        <div class="value" id="tileRevFY26"></div>
+        <div class="delta">from $55,000K starting ARR</div>
+      </div>
+      <div class="tile">
+        <div class="label">FY27 revenue</div>
+        <div class="value" id="tileRevFY27"></div>
+        <div class="delta"><span class="up-good" id="tileRevGrowthFY27"></span> vs. FY26</div>
+      </div>
+      <div class="tile">
+        <div class="label">ARR growth, FY27</div>
+        <div class="value" id="tileArrGrowthFY27"></div>
+        <div class="delta">ending ARR <span id="tileArrFY27"></span> &middot; FY26 growth <span id="tileArrGrowthFY26"></span></div>
+      </div>
+    </div>
+    <div class="grid cols-2">
+      <div class="card chart-card">
+        <div class="card-head">
+          <div>
+            <h3>Revenue</h3>
+            <div class="sub" id="revSub">Monthly, 2026. $000s.</div>
+          </div>
+          <div class="card-tools">
+            <div class="seg" role="group" aria-label="Revenue view">
+              <button class="seg-btn active" data-revview="monthly">Monthly</button>
+              <button class="seg-btn" data-revview="annual">Annual</button>
+            </div>
+            <button class="tool-btn" data-table="revChart">Table</button>
+          </div>
+        </div>
+        <div class="chart-box"><canvas id="revChart" role="img" aria-label="Bar chart of monthly revenue rising from 4,772K in January 2026 to 9,562K in December 2026; annual view compares fiscal 26 revenue of 84,814K to fiscal 27 revenue of 159,714K."></canvas></div>
+        <div class="tbl-wrap" id="tbl-revChart"></div>
+      </div>
+      <div class="card chart-card">
+        <div class="card-head">
+          <div>
+            <h3>Ending ARR</h3>
+            <div class="sub">Monthly through 2026; FY27 annual (dashed). $000s.</div>
+          </div>
+          <div class="card-tools"><button class="tool-btn" data-table="arrChart">Table</button></div>
+        </div>
+        <div class="chart-box"><canvas id="arrChart" role="img" aria-label="Line chart of ending ARR growing from 55,000K at the start of 2026 to 117,723K by December 2026 and 219,761K by December 2027."></canvas></div>
+        <div class="tbl-wrap" id="tbl-arrChart"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section: Profitability -->
+  <section id="profitability">
+    <div class="sec-head">
+      <h2>Profitability</h2>
+      <span class="note">Gross margin is structurally ~62% by design &mdash; AI / model-inference costs sit in cost of revenue, below typical SaaS benchmarks of 75&ndash;80%.</span>
+    </div>
+    <div class="grid cols-3" style="margin-bottom:16px;">
+      <div class="tile">
+        <div class="label">Gross margin</div>
+        <div class="value" id="tileGM"></div>
+        <div class="delta">flat by construction, FY26 &amp; FY27</div>
+        <div class="foot">Intentional: cost of revenue is modeled as a constant % of revenue, with AI inference (18%) the largest component.</div>
+      </div>
+      <div class="tile">
+        <div class="label">Operating margin</div>
+        <div class="pair">
+          <div class="col"><div class="k">FY26</div><div class="v" id="tileOMFY26"></div></div>
+          <div class="arrow">&rarr;</div>
+          <div class="col"><div class="k">FY27</div><div class="v" id="tileOMFY27"></div></div>
+        </div>
+        <div class="foot">Improving <span id="tileOMDelta"></span> pts while still deeply negative &mdash; growth is outpacing spend.</div>
+      </div>
+      <div class="tile">
+        <div class="label">Operating loss</div>
+        <div class="pair">
+          <div class="col"><div class="k">FY26</div><div class="v" id="tileOpIncFY26"></div></div>
+          <div class="arrow">&rarr;</div>
+          <div class="col"><div class="k">FY27</div><div class="v" id="tileOpIncFY27"></div></div>
+        </div>
+        <div class="foot">The widening dollar loss, not the improving margin, is what drives the FY27 cash breach.</div>
+      </div>
+    </div>
+    <div class="grid cols-2">
+      <div class="card chart-card">
+        <div class="card-head">
+          <div>
+            <h3>Gross margin &amp; operating margin</h3>
+            <div class="sub">Monthly, 2026. Percent of revenue.</div>
+          </div>
+          <div class="card-tools"><button class="tool-btn" data-table="marginChart">Table</button></div>
+        </div>
+        <div class="chart-box"><canvas id="marginChart" role="img" aria-label="Line chart showing gross margin flat at 61.6 percent through 2026 while operating margin improves from minus 52.9 percent in January to minus 34.6 percent in December."></canvas></div>
+        <div class="tbl-wrap" id="tbl-marginChart"></div>
+      </div>
+      <div class="card chart-card">
+        <div class="card-head">
+          <div>
+            <h3>Operating income (loss)</h3>
+            <div class="sub" id="opIncSub">Monthly, 2026. $000s.</div>
+          </div>
+          <div class="card-tools">
+            <div class="seg" role="group" aria-label="Operating income view">
+              <button class="seg-btn active" data-opview="monthly">Monthly</button>
+              <button class="seg-btn" data-opview="annual">Annual</button>
+            </div>
+            <button class="tool-btn" data-table="opIncChart">Table</button>
+          </div>
+        </div>
+        <div class="chart-box"><canvas id="opIncChart" role="img" aria-label="Bar chart of monthly operating losses deepening from 2,526K in January 2026 to 3,312K in December 2026; annual view compares the fiscal 26 loss of 34,739K to the fiscal 27 loss of 54,578K."></canvas></div>
+        <div class="tbl-wrap" id="tbl-opIncChart"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section: SaaS Metrics -->
+  <section id="saas">
+    <div class="sec-head">
+      <h2>SaaS Metrics</h2>
+      <span class="note">Retention falls out of the same bookings / churn / expansion assumptions that drive revenue.</span>
+    </div>
+    <div class="grid cols-5">
+      <div class="tile">
+        <div class="label">Net dollar retention</div>
+        <div class="value" id="tileNDR"></div>
+        <div class="delta">annualized, monthly basis</div>
+        <div class="foot">2% monthly expansion vs. 1.25% monthly churn on the existing base.</div>
+      </div>
+      <div class="tile">
+        <div class="label">Gross dollar retention</div>
+        <div class="value" id="tileGDR"></div>
+        <div class="delta">annualized, monthly basis</div>
+        <div class="foot">Churn-only view of the same base, before expansion.</div>
+      </div>
+      <div class="tile">
+        <div class="label">Burn multiple</div>
+        <div class="pair">
+          <div class="col"><div class="k">FY26</div><div class="v" id="tileBurnFY26"></div></div>
+          <div class="arrow">&rarr;</div>
+          <div class="col"><div class="k">FY27</div><div class="v" id="tileBurnFY27"></div></div>
+        </div>
+        <div class="foot">Net burn per $1 of net new ARR; sub-1.0 is best-in-class efficiency.</div>
+      </div>
+      <div class="tile">
+        <div class="label">Magic number</div>
+        <div class="pair">
+          <div class="col"><div class="k">Dec '26</div><div class="v" id="tileMagicDec26"></div></div>
+          <div class="arrow">&rarr;</div>
+          <div class="col"><div class="k">FY27</div><div class="v" id="tileMagicFY27"></div></div>
+        </div>
+        <div class="foot">Dec '26 shown on a monthly basis &mdash; the model does not compute an FY26 annual figure.</div>
+      </div>
+      <div class="tile">
+        <div class="label">Revenue per employee</div>
+        <div class="pair">
+          <div class="col"><div class="k">FY26</div><div class="v" id="tileRPEFY26"></div></div>
+          <div class="arrow">&rarr;</div>
+          <div class="col"><div class="k">FY27</div><div class="v" id="tileRPEFY27"></div></div>
+        </div>
+        <div class="foot">Annual revenue over ending headcount, $000s.</div>
+      </div>
+    </div>
+    <div class="grid cols-2" style="margin-top:16px;">
+      <div class="tile">
+        <div class="label">Rule of 40</div>
+        <div class="pair">
+          <div class="col"><div class="k">FY26</div><div class="v" id="tileR40FY26"></div></div>
+          <div class="arrow">&rarr;</div>
+          <div class="col"><div class="k">FY27</div><div class="v" id="tileR40FY27"></div></div>
+        </div>
+        <div class="foot">Revenue growth + operating margin. Both years clear 40 &mdash; but at this growth stage the metric isn't a meaningful constraint: almost any company growing ~90%+ clears it regardless of burn discipline.</div>
+      </div>
+      <div class="tile">
+        <div class="label">Retention basis note</div>
+        <div class="foot" style="margin-top:6px;">NDR / GDR shown here annualize the model's constant monthly cohort assumptions (2.0% expansion, 1.25% churn on beginning MRR). The model's FY26 annual column computes retention on a different, non-comparable basis and is intentionally not mixed into these tiles.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section: Headcount -->
+  <section id="headcount">
+    <div class="sec-head">
+      <h2>Headcount</h2>
+      <span class="note">Customer Support &amp; S&amp;M scale with revenue; R&amp;D &amp; G&amp;A grow on investment-driven rates.</span>
+    </div>
+    <div class="grid" style="grid-template-columns: 2.2fr 1fr;" id="hcGrid">
+      <div class="card chart-card">
+        <div class="card-head">
+          <div>
+            <h3>Headcount by function</h3>
+            <div class="sub">Monthly through 2026; Dec '27 modeled annually. Model carries fractional heads.</div>
+          </div>
+          <div class="card-tools"><button class="tool-btn" data-table="hcChart">Table</button></div>
+        </div>
+        <div class="chart-box"><canvas id="hcChart" role="img" aria-label="Stacked bar chart of headcount by function growing from 250 at the start of 2026 to 428 by December 2026 and 573 by December 2027, split across Customer Support, R&D, S&M and G&A."></canvas></div>
+        <div class="tbl-wrap" id="tbl-hcChart"></div>
+      </div>
+      <div class="grid" style="grid-template-columns: 1fr; align-content: start;">
+        <div class="tile">
+          <div class="label">Total headcount</div>
+          <div class="pair">
+            <div class="col"><div class="k">Jan '26</div><div class="v">250</div></div>
+            <div class="arrow">&rarr;</div>
+            <div class="col"><div class="k">Dec '27</div><div class="v" id="tileHCFY27"></div></div>
+          </div>
+          <div class="delta">Dec '26: <span id="tileHCDec26"></span></div>
+        </div>
+        <div class="tile">
+          <div class="label">Mix at Dec '27</div>
+          <div class="foot" style="margin-top:6px;" id="tileHCMix"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Source &amp; basis.</strong> Every figure on this page is read directly from the completed operating model (<em>Model_Ankit Sarkar_v09.xlsx</em>) &mdash; nothing is recomputed in the browser. All monetary figures are $000s. The model treats Jan 1, 2026 as the analysis date, with given facts of $55M ARR, $110M cash, 250 employees, and a $25M minimum cash requirement; all other inputs are benchmarked assumptions documented in the model's Assumptions &amp; Notes tab. FY27 is modeled at the annual level (dashed segments); the Feb 2026 Series C is excluded from the base case.</p>
+    <p><strong>Prepared by</strong> Ankit Sarkar for the Profound Strategic Finance take-home. Dashboard presentation layer built with AI assistance; model, numbers, and judgments are the candidate's own (see memo for full AI-use disclosure).</p>
+  </footer>
+
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
