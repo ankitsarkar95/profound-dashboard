@@ -111,7 +111,7 @@
     const rdPers27 = rdHc27 * (rdCph * (1 + merit) * 12);            // U48
     const rdProg27 = a.rdProgPctPers * rdPers27;                     // U39
     const smPers27 = a.smPersPctRev * revFY27;                       // U59
-    const smProg27 = smProgFY26 * (1 + p.smProgPct);                 // U46 = T46*(1+U47) — growth basis, as modeled
+    const smProg27 = p.smProgPct * revFY27;                          // U46 = U47*U$21
     const gaHc27 = gaHcArr[11] * Math.pow(1 + a.gnaGrowth, 12);      // U67
     const gaPers27 = gaHc27 * (gaCph * (1 + merit) * 12);            // U71
     const gaProg27 = a.gnaProgPct * revFY27;                         // U53

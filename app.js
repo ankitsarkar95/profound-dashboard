@@ -238,7 +238,7 @@
             tooltip: baseTooltip(t, (v) => fmtK(v)),
           },
           scales: {
-            y: { min: 0, grid: gridOpts(t), border: { color: t.baseline }, ticks: tickOpts(t, (v) => fmtNum(v)) },
+            y: { suggestedMin: 0, grid: gridOpts(t), border: { color: t.baseline }, ticks: tickOpts(t, (v) => fmtNum(v)) },
             x: { grid: { display: false }, border: { color: t.baseline }, ticks: { color: t.muted, font: { size: 11 }, maxRotation: 45 } },
           },
         },

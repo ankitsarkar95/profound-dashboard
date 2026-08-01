@@ -96,7 +96,7 @@ const MODEL = {
       -0.346334
     ],
     "opMarginFY26": -0.409597,
-    "opMarginFY27": -0.341726,
+    "opMarginFY27": -0.386979,
     "opIncomeMonthly": [
       -2526.383854,
       -2585.393546,
@@ -112,7 +112,7 @@ const MODEL = {
       -3311.50851
     ],
     "opIncomeFY26": -34739.448283,
-    "opIncomeFY27": -54578.449799,
+    "opIncomeFY27": -61805.877918,
     "grossProfitFY26": 52276.101606,
     "grossProfitFY27": 98441.815955
   },
@@ -133,25 +133,25 @@ const MODEL = {
     ],
     "eopStart": 110000,
     "eopFY26": 75260.551717,
-    "eopFY27": 20682.101917,
+    "eopFY27": 13454.673799,
     "floor": 25000,
     "surplusFY26": 50260.551717,
-    "shortfallFY27": -4317.898083,
-    "runwayToFloorFwdDec26": 11.050637,
-    "runwayTotalFwdDec26": 16.547312,
+    "shortfallFY27": -11545.326201,
+    "runwayToFloorFwdDec26": 9.758402,
+    "runwayTotalFwdDec26": 14.61231,
     "runwayToFloorFwdStart": 33.644927
   },
   "saas": {
     "ndrAnnualizedMonthlyBasis": 1.093807,
     "gdrAnnualizedMonthlyBasis": 0.859895,
     "burnMultipleFY26": 0.553856,
-    "burnMultipleFY27": 0.534882,
+    "burnMultipleFY27": 0.605713,
     "magicNumberDec26": 1.364096,
     "magicNumberFY27": 2.494619,
     "ruleOf40FY26": 0.730819,
-    "ruleOf40FY27": 0.52504,
+    "ruleOf40FY27": 0.479788,
     "revPerEmployeeFY26": 198.136574,
-    "revPerEmployeeFY27": 278.763643
+    "revPerEmployeeFY27": 272.048423
   },
   "assumptions": {
     "startMRR": 4583.333333,
@@ -169,7 +169,7 @@ const MODEL = {
       "rd": 220,
       "gna": 170
     },
-    "meritFY27": 0.1,
+    "meritFY27": 0.05,
     "hcStartPct": {
       "cs": 0.1,
       "sm": 0.35,
@@ -255,13 +255,13 @@ const MODEL = {
       ]
     },
     "fy27": [
-      65.997463,
+      69.140199,
       228.332849,
-      230.991121,
+      241.990698,
       47.615049
     ],
     "totalStart": 250,
     "totalDec26": 428.056933,
-    "totalFY27": 572.936482
+    "totalFY27": 587.078795
   }
 };

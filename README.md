@@ -5,7 +5,7 @@ Presents the key findings of a two-year operating model (FY2026–FY2027) built 
 four given facts: $55M ARR, $110M cash, 250 employees, and a $25M minimum cash
 requirement as of January 2026.
 
-**Headline finding:** the base case ends FY2027 at $20,682K of cash — $4,318K
+**Headline finding:** the base case ends FY2027 at $13,455K of cash — $11,545K
 below the $25,000K minimum floor — implying a fundraise is needed before end of FY27
 despite a comfortable surplus throughout 2026.
 
