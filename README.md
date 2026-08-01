@@ -13,8 +13,11 @@ despite a comfortable surplus throughout 2026.
 
 - `index.html` / `styles.css` / `app.js` — static site, no build step (Chart.js via CDN)
 - `data.js` — generated programmatically from the completed Excel model
-  (`Model_Ankit Sarkar_v09.xlsx`); every figure is read directly from named cells,
-  nothing is recomputed
+  (`Model_Ankit Sarkar_vF.xlsx`); every base-case figure is read directly from
+  named cells, nothing is recomputed
+- `engine.js` — scenario engine for the what-if sandbox: a faithful in-browser
+  re-implementation of the model's formula chain, validated at load to reproduce
+  the model's base case; used only for slider scenarios, never to alter the base
 
 All monetary figures are in $000s, matching the model.
 
